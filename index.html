@@ -3,19 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dodgeball-turnering – Live</title>
+  <title>Jule-høvdingebold – Emmerske Efterskole</title>
   <style>
     :root {
-      --bg: #0f1420;
-      --panel: #ffffff;
-      --accent: #ff6b1a;
-      --text: #f4f6fb;
-      --muted: #9aa4b8;
+      --bg1: #0b2a1e;
+      --bg2: #06170f;
+      --red: #d42a3a;
+      --gold: #f6c453;
+      --text: #f7f5ef;
+      --muted: #b9c9bf;
+      --card: rgba(255,255,255,0.07);
+      --card-line: rgba(255,255,255,0.14);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
     body {
-      background: radial-gradient(circle at 20% 0%, #1c2540 0%, var(--bg) 60%);
+      background: radial-gradient(ellipse at 50% -10%, #17503a 0%, var(--bg1) 45%, var(--bg2) 100%);
       color: var(--text);
       font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
       display: flex;
@@ -23,77 +26,185 @@
       overflow: hidden;
       cursor: none;
     }
+
+    /* ---------- Sne ---------- */
+    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .flake {
+      position: absolute; top: -2vh;
+      color: #fff; opacity: 0.7;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translate(var(--drift), 105vh) rotate(360deg); }
+    }
+
+    header, .info, main, footer { position: relative; z-index: 1; }
+
+    /* ---------- Top ---------- */
     header {
-      display: flex;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      justify-content: space-between;
-      padding: 1.2vh 2vw;
       gap: 2vw;
+      padding: 1.4vh 2vw 0.8vh;
     }
-    .title {
+    .logo {
+      background: #fff;
+      border-radius: 1.2vh;
+      padding: 0.8vh 1.2vw;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.35);
       display: flex;
-      align-items: center;
-      gap: 1vw;
-      font-size: clamp(1.4rem, 3.4vh, 3rem);
-      font-weight: 800;
-      letter-spacing: 0.02em;
     }
-    .ball {
-      width: 1.1em; height: 1.1em;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ff9d5c, var(--accent) 55%, #c2410c);
-      box-shadow: 0 0 0.6em rgba(255,107,26,0.6);
-      flex: none;
+    .logo img { height: 7vh; width: auto; display: block; }
+
+    .title {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1.2vw;
+    }
+    .title svg { height: 10vh; width: auto; flex: none; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4)); }
+    .title h1 {
+      font-size: 5.2vh;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      line-height: 1;
+    }
+    .title h1 span { color: var(--gold); }
+    .title .sub {
+      font-size: 2vh; color: var(--muted); margin-top: 0.6vh; font-weight: 600;
+      display: flex; align-items: center; gap: 0.8vw;
     }
     .live {
-      font-size: 0.45em;
-      font-weight: 700;
-      color: #fff;
-      background: #e11d48;
-      padding: 0.2em 0.6em;
-      border-radius: 0.3em;
-      letter-spacing: 0.1em;
+      font-size: 1.5vh; font-weight: 800; color: #fff;
+      background: var(--red); padding: 0.25vh 0.6vw; border-radius: 0.5vh;
+      letter-spacing: 0.12em;
       animation: pulse 2s ease-in-out infinite;
     }
     @keyframes pulse { 50% { opacity: 0.55; } }
+
     .clock {
-      font-size: clamp(1.4rem, 3.4vh, 3rem);
-      font-weight: 700;
+      font-size: 5.5vh; font-weight: 800;
       font-variant-numeric: tabular-nums;
+      background: var(--card); border: 1px solid var(--card-line);
+      padding: 0.6vh 1.2vw; border-radius: 1.2vh;
     }
-    main {
-      flex: 1;
-      padding: 0 1.5vw 1.5vh;
-      min-height: 0;
+
+    /* ---------- Info ---------- */
+    .info {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr 1fr;
+      gap: 1vw;
+      padding: 0.8vh 1.5vw 1.2vh;
     }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-line);
+      border-radius: 1.4vh;
+      padding: 1.1vh 1.1vw;
+    }
+    .card h2 {
+      font-size: 1.7vh; text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--gold); margin-bottom: 0.8vh; font-weight: 800;
+    }
+    .card p { font-size: 2.1vh; line-height: 1.3; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.6vw;
+    }
+    .step {
+      border-left: 0.5vh solid var(--red);
+      padding: 0.2vh 0 0.2vh 0.7vw;
+    }
+    .step b {
+      display: block; font-size: 2.3vh; font-variant-numeric: tabular-nums;
+    }
+    .step span { font-size: 1.8vh; color: var(--muted); line-height: 1.2; display: block; }
+    .step.now { border-left-color: var(--gold); }
+    .step.now b { color: var(--gold); }
+    .step.done { opacity: 0.45; }
+
+    /* ---------- Bracket ---------- */
+    main { flex: 1; min-height: 0; padding: 0 1.5vw 1vh; }
     .frame {
-      width: 100%;
-      height: 100%;
-      background: var(--panel);
-      border-radius: 14px;
+      width: 100%; height: 100%;
+      background: #1f1f1f;
+      border-radius: 1.4vh;
       overflow: hidden;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.45);
-      border-top: 5px solid var(--accent);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      border-top: 0.6vh solid var(--red);
     }
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
+    iframe { width: 100%; height: 100%; border: 0; display: block; }
+
     footer {
-      text-align: right;
-      padding: 0 2vw 1vh;
-      font-size: clamp(0.7rem, 1.4vh, 1rem);
-      color: var(--muted);
+      text-align: right; padding: 0 2vw 0.8vh;
+      font-size: 1.3vh; color: var(--muted);
     }
   </style>
 </head>
 <body>
+  <div class="snow" id="snow"></div>
+
   <header>
-    <div class="title"><span class="ball"></span>Dodgeball-turnering <span class="live">LIVE</span></div>
-    <div class="clock" id="clock">--:--</div>
+    <div class="logo"><img src="img/emmerske-logo.png" alt="Emmerske Efterskole"></div>
+
+    <div class="title">
+      <!-- Høvdingebold med nissehue -->
+      <svg viewBox="0 0 140 130" aria-hidden="true">
+        <defs>
+          <radialGradient id="ball" cx="38%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#ff8a8a"/>
+            <stop offset="0.5" stop-color="#d42a3a"/>
+            <stop offset="1" stop-color="#7d0f1b"/>
+          </radialGradient>
+        </defs>
+        <!-- fartstriber -->
+        <g stroke="#f6c453" stroke-width="5" stroke-linecap="round" opacity="0.85">
+          <line x1="4" y1="70" x2="28" y2="70"/>
+          <line x1="10" y1="88" x2="32" y2="88"/>
+          <line x1="14" y1="106" x2="38" y2="104"/>
+        </g>
+        <!-- bold -->
+        <circle cx="82" cy="84" r="40" fill="url(#ball)"/>
+        <path d="M46 72 Q82 92 120 70" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="3"/>
+        <path d="M58 116 Q74 84 66 48" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="3"/>
+        <!-- nissehue -->
+        <path d="M50 58 Q66 6 112 14 Q96 26 112 56 Z" fill="#d42a3a" stroke="#8f1422" stroke-width="2"/>
+        <rect x="44" y="50" width="74" height="14" rx="7" fill="#fff"/>
+        <circle cx="114" cy="14" r="9" fill="#fff"/>
+        <!-- glimt -->
+        <circle cx="68" cy="78" r="6" fill="#fff" opacity="0.55"/>
+      </svg>
+      <div>
+        <h1>Jule-<span>høvdingebold</span></h1>
+        <div class="sub"><span class="live">LIVE</span> Hallen kl. 9.00–11.15</div>
+      </div>
+    </div>
+
+    <div class="clock" id="clock">--.--</div>
   </header>
+
+  <section class="info">
+    <div class="card">
+      <h2>Dagens program</h2>
+      <div class="timeline" id="timeline">
+        <div class="step" data-from="09:00" data-to="11:00"><b>9.00–11.15</b><span>Alle i hallen</span></div>
+        <div class="step" data-from="11:00" data-to="11:15"><b>11.00–11.15</b><span>Præmieoverrækkelse</span></div>
+        <div class="step" data-from="12:15" data-to="13:00"><b>12.15</b><span>Vi spiser</span></div>
+        <div class="step" data-from="13:00" data-to="14:00"><b>13.00–14.00</b><span>Pakning og klargøring af værelse</span></div>
+        <div class="step" data-from="13:30" data-to="23:59"><b>13.30</b><span>Afhentning begynder</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🎅 Krav</h2>
+      <p>Godt julehumør og mindst én julebeklædningsgenstand: nissehue m.m.</p>
+    </div>
+    <div class="card">
+      <h2>🎙️ Julespeaker</h2>
+      <p>Små præmier til gode skud og flotte grebne bolde!</p>
+    </div>
+  </section>
+
   <main>
     <div class="frame">
       <iframe id="bracket"
@@ -116,16 +227,40 @@
     const frame = document.getElementById("bracket");
     const base = frame.src;
 
-    function tick() { clock.textContent = fmt(new Date()); }
+    // Ur + markering af hvor vi er i programmet
+    const toMin = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+    const steps = [...document.querySelectorAll(".step")];
+    function tick() {
+      const now = new Date();
+      clock.textContent = fmt(now);
+      const n = now.getHours() * 60 + now.getMinutes();
+      steps.forEach((el, i) => {
+        const from = toMin(el.dataset.from);
+        const next = steps[i + 1] ? toMin(steps[i + 1].dataset.from) : toMin(el.dataset.to);
+        el.classList.toggle("now", n >= from && n < next);
+        el.classList.toggle("done", n >= next);
+      });
+    }
     tick();
     setInterval(tick, 1000);
 
-    function stamp() { updated.textContent = fmt(new Date()); }
-    frame.addEventListener("load", stamp);
+    frame.addEventListener("load", () => { updated.textContent = fmt(new Date()); });
+    setInterval(() => { frame.src = base + "?t=" + Date.now(); }, REFRESH * 1000);
 
-    setInterval(() => {
-      frame.src = base + "?t=" + Date.now();
-    }, REFRESH * 1000);
+    // Sne
+    const snow = document.getElementById("snow");
+    for (let i = 0; i < 45; i++) {
+      const f = document.createElement("div");
+      f.className = "flake";
+      f.textContent = "❄";
+      f.style.left = Math.random() * 100 + "vw";
+      f.style.fontSize = (0.8 + Math.random() * 1.6) + "vh";
+      f.style.opacity = 0.3 + Math.random() * 0.5;
+      f.style.setProperty("--drift", (Math.random() * 10 - 5) + "vw");
+      f.style.animationDuration = (10 + Math.random() * 14) + "s";
+      f.style.animationDelay = (-Math.random() * 24) + "s";
+      snow.appendChild(f);
+    }
   </script>
 </body>
 </html>
